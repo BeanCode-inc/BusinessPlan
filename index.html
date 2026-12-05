@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>株式会社BeanCode 事業計画のご説明</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1A1A;--ink8:#333333;--ink7:#4D4D4D;--line:#949494;--g:#78C802;--l8:#618E00;--l9:#507500;--l10:#3E5A00;--l50:#EBFAD9;--ll:#C9EA9A;--sub:#F5F5F5;--y:#FFEB3B;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1f1f1f;overflow:hidden;font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.slide{position:absolute;inset:0;background:#fff;padding:96px 120px 100px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible}
+.chap{position:absolute;left:120px;top:44px;font-size:24px;font-weight:700;color:var(--l9);letter-spacing:.06em}
+.pno{position:absolute;right:120px;bottom:40px;font-size:24px;font-weight:700;color:var(--ink7)}
+.foot{position:absolute;left:120px;bottom:40px;font-size:22px;color:var(--ink7)}
+h2{font-size:58px;font-weight:700;line-height:1.38;letter-spacing:.01em}
+.lead{font-size:32px;color:var(--ink8);margin-top:18px;line-height:1.6}
+.kicker{font-size:28px;font-weight:700;color:var(--l9);margin-bottom:12px}
+.src{margin-top:auto;font-size:22px;color:var(--ink7);line-height:1.5;padding-top:16px}
+small{font-size:.42em;font-weight:700;margin-left:.15em}
+b{font-weight:700}
+.ic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--g);color:var(--ink);flex:none}
+.ic svg{width:56%;height:56%;fill:currentColor}
+.ic.dark{background:var(--l10);color:#fff}.ic.soft{background:var(--ll)}
+/* ---- アニメーション ---- */
+.r{opacity:0}
+.active .r{animation:up .55s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+h2.r,.lead.r,.kicker.r{opacity:1!important;animation:none!important}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pop{opacity:0}
+.active .pop{animation:fade .5s ease both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.bar{transform-box:fill-box;transform-origin:50% 100%}
+.active .bar{animation:grow .8s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.draw{stroke-dasharray:1 1;stroke-dashoffset:1}
+.active .draw{animation:draw 1s var(--ease) forwards;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.flowline{stroke-dasharray:14 26}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mk{background:linear-gradient(transparent 60%,var(--y) 60%) no-repeat 0 0/0% 100%}
+.active .mk{animation:mk .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes mk{to{background-size:100% 100%}}
+.arc{stroke-dashoffset:var(--c)}
+.active .arc{animation:arc 1s var(--ease) forwards;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes arc{to{stroke-dashoffset:var(--v)}}
+.hs,.hb-bar,.mb{transform-origin:0 50%}
+.active .hs,.active .hb-bar{animation:gx .8s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes gx{from{transform:scaleX(0)}to{transform:none}}
+.mb{transform-origin:50% 100%}
+.active .mb{animation:grow .8s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+/* ---- 表紙 ---- */
+.slide.cover,.slide.divider,.slide.closing{background:var(--l10);color:#fff}
+.cover{flex-direction:row;align-items:center;gap:40px}
+.cover-l{flex:1}
+.cover-tag{font-size:30px;font-weight:700;color:#fff;opacity:.95}
+.cover h1{font-size:92px;line-height:1.28;margin-top:30px;font-weight:900}
+.cover-copy{font-size:54px;font-weight:700;color:var(--y);line-height:1.45;margin-top:44px}
+.cover-meta{font-size:30px;line-height:1.75;margin-top:44px}
+.orbit{position:relative;width:640px;height:640px;flex:none}
+.orbit-lines{position:absolute;inset:20px;width:600px;height:600px}
+.orbit-core{position:absolute;left:220px;top:220px;width:200px;height:200px;border-radius:50%;background:#fff;color:var(--l10);display:flex;align-items:center;justify-content:center;text-align:center;font-size:36px;font-weight:900;line-height:1.15}
+.orbit-node{position:absolute;transform-origin:center;display:flex;flex-direction:column;align-items:center;gap:10px;width:240px;margin:-40px 0 0 -100px}
+.orbit-node .on-l{font-size:24px;font-weight:700;background:var(--l10);padding:0 8px}
+/* ---- 結論 ---- */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.pt{border-top:6px solid var(--g);padding-top:28px}
+.pt-n{font-size:30px;font-weight:900;color:var(--l9)}
+.pt-t{font-size:36px;font-weight:700;margin-top:6px}
+.pt-v{font-size:120px;font-weight:900;line-height:1.1;margin-top:18px;letter-spacing:-.01em}
+.pt-d{font-size:27px;color:var(--ink8);line-height:1.6;margin-top:14px}
+.strip{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);background:var(--l50);border-radius:20px;padding:28px 40px}
+.strip div{display:flex;flex-direction:column;gap:4px}
+.strip span{font-size:24px;font-weight:700;color:var(--l9)}.strip b{font-size:42px}
+/* ---- 章扉 ---- */
+.divider{flex-direction:row;align-items:center;gap:90px;padding-left:160px}
+.dv-no{font-size:300px;font-weight:900;color:var(--g);line-height:1}
+.divider h2{font-size:84px;color:#fff}
+.dv-list{list-style:none;margin-top:40px;display:flex;flex-direction:column;gap:14px}
+.dv-list li{font-size:34px;padding-left:40px;position:relative}
+.dv-list li::before{content:"";position:absolute;left:0;top:.62em;width:18px;height:18px;border-radius:50%;background:var(--g)}
+/* ---- 動機 ---- */
+.quote{font-size:62px;font-weight:700;line-height:1.5;margin-top:10px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.col{background:var(--sub);border-radius:20px;padding:34px 40px}
+.col-t{font-size:32px;font-weight:700;color:var(--l9);margin-bottom:12px}
+.col p:not(.col-t){font-size:29px;line-height:1.65;color:var(--ink8)}
+.vcenter{flex:1;display:flex;flex-direction:column;justify-content:center}
+.vcenter .goal{margin-top:56px}
+.tight-side .side{gap:18px}
+.split.eq-w{grid-template-columns:1.1fr 1fr}
+.goal{margin-top:auto;display:flex;align-items:center;gap:32px;background:var(--g);border-radius:20px;padding:30px 40px}
+.goal p{font-size:34px;font-weight:700;line-height:1.5}
+.goal p span{display:block;font-size:24px;color:var(--l10)}
+.goal.light{background:var(--l50)}
+.goal.light p{font-size:30px;font-weight:500}.goal.light p span{color:var(--l9);font-weight:700}
+/* ---- 共通レイアウト ---- */
+.split{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px;min-height:0}
+.split.wide-l{grid-template-columns:1.25fr 1fr}
+.side{display:flex;flex-direction:column;gap:28px;min-height:0}
+.side.center{justify-content:center}
+.fig{display:flex;flex-direction:column;min-height:0}
+figcaption{font-size:28px;font-weight:700;margin-bottom:6px}
+.chart{flex:1;min-height:0;width:100%;height:100%}
+.sv-val{font-size:30px;font-weight:700;fill:var(--ink)}
+.sv-tot{font-size:32px;font-weight:900;fill:var(--ink)}
+.sv-cat{font-size:28px;fill:var(--ink7)}
+.sv-axis{font-size:24px;fill:var(--ink7)}
+.sv-in{font-size:26px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:25px;color:var(--ink8);margin-top:10px}
+.legend i{display:inline-block;width:24px;height:24px;border-radius:5px;margin-right:10px;vertical-align:-4px;border:1px solid #777}
+.hero{display:flex;flex-direction:column;justify-content:center}
+.hero-l{font-size:32px;font-weight:700;color:var(--l9)}
+.hero-v{font-size:170px;font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-top:10px}
+.hero-v small{font-size:60px}
+.hero-d{font-size:32px;color:var(--ink8);margin-top:10px}
+.panel{background:var(--sub);border-radius:20px;padding:30px 36px}
+.panel.tint{background:var(--l50)}
+.panel.row{display:flex;align-items:center;gap:30px}
+.panel-t{font-size:30px;line-height:1.5;font-weight:500}
+.panel-t b{font-weight:900;font-size:1.15em}
+.cap{font-size:23px;color:var(--ink7);margin-top:12px}
+.people{display:flex;gap:6px;margin-top:18px}
+.pp{width:52px;height:72px;display:inline-flex;color:#C4C4C4}
+.pp svg{width:100%;height:100%;fill:currentColor;transform:scale(1.5)}
+.pp.hi{color:var(--l10)}
+.ring{width:210px;height:210px;flex:none}
+.ring-t{font-size:56px;font-weight:900;fill:var(--ink)}
+.big-call{border-left:0}
+.bc-v{font-size:120px;font-weight:900;line-height:1.1;color:var(--ink)}
+.bc-v small{font-size:44px}
+.bc-d{font-size:28px;color:var(--ink8);margin-top:6px}
+.note{display:flex;gap:24px;align-items:flex-start;background:var(--l50);border-radius:20px;padding:28px 32px}
+.note p{font-size:28px;line-height:1.6}
+/* ---- 強み ---- */
+.venn{position:relative;width:760px;height:640px;align-self:center}
+.vc{position:absolute;width:400px;height:400px;border-radius:50%;display:flex;font-size:44px;font-weight:900;padding:70px;mix-blend-mode:multiply}
+.vc span{background:transparent}
+.v1{left:60px;top:0;background:rgba(120,200,2,.55);align-items:flex-start;justify-content:center}
+.v2{left:300px;top:0;background:rgba(255,235,59,.75);align-items:flex-start;justify-content:center}
+.v3{left:180px;top:220px;background:rgba(201,234,154,.95);align-items:flex-end;justify-content:center}
+.vcore{position:absolute;left:290px;top:250px;width:180px;height:180px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;font-weight:900;line-height:1.35;box-shadow:0 0 0 4px var(--l10)}
+.line-item{display:flex;gap:28px;align-items:center}
+.li-t{font-size:36px;font-weight:700}
+.li-d{font-size:28px;color:var(--ink8);line-height:1.6;margin-top:4px}
+/* ---- 年表 ---- */
+.tline{position:relative;flex:1;margin-top:30px}
+.tl-svg{position:absolute;left:0;right:0;top:calc(50% - 20px);width:100%;height:40px}
+.tl-i{position:absolute;top:0;bottom:0;width:336px;display:flex;flex-direction:column;align-items:center}
+.tline .tl-i:nth-of-type(1){left:0px}.tline .tl-i:nth-of-type(2){left:336px}.tline .tl-i:nth-of-type(3){left:672px}.tline .tl-i:nth-of-type(4){left:1008px}.tline .tl-i:nth-of-type(5){left:1344px}
+.tl-dot{position:absolute;top:calc(50% - 18px);width:36px;height:36px;border-radius:50%;background:var(--g);border:5px solid var(--l9)}
+.key .tl-dot{background:var(--l10);border-color:var(--l10)}
+.tl-card{position:absolute;width:310px;text-align:center}
+.up .tl-card{bottom:calc(50% + 36px)}.dn .tl-card{top:calc(50% + 36px)}
+.tl-d{font-size:26px;color:var(--ink7);font-weight:700}
+.tl-t{font-size:36px;font-weight:700;margin-top:4px}
+.key .tl-t{color:var(--l9)}
+.tl-s{font-size:25px;color:var(--ink8);line-height:1.5;margin-top:6px}
+.bar-note{display:flex;align-items:center;gap:26px;background:var(--l50);border-radius:20px;padding:24px 36px;margin-top:24px}
+.bar-note p{font-size:29px;line-height:1.55}
+/* ---- 全体像 ---- */
+.journey{position:relative;height:520px;margin-top:40px}
+.jr-svg{position:absolute;left:0;top:0;width:1680px;height:200px}
+.jr-n{position:absolute;top:25px;width:380px;margin-left:-190px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.jr-no{font-size:26px;font-weight:900;color:var(--l9);margin-top:18px}
+.jr-t{font-size:36px;font-weight:700}
+.jr-r{font-size:30px;font-weight:700;background:var(--y);border-radius:999px;padding:4px 26px;margin-top:12px}
+.jr-w{font-size:26px;color:var(--ink8);margin-top:14px}
+.jr-w span{color:var(--ink7)}
+.jr-rev{font-size:26px;font-weight:700;color:var(--l9);margin-top:10px;border-top:2px solid #DDD;padding-top:10px;width:300px}
+.base{margin-top:auto;display:flex;align-items:center;gap:28px;border:3px solid var(--line);border-radius:20px;padding:22px 34px}
+.base p{font-size:29px}
+/* ---- 実績 ---- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-content:center}
+.kpi{background:var(--sub);border-radius:20px;padding:32px 34px}
+.kpi-l{font-size:26px;font-weight:700;color:var(--l9)}
+.kpi-v{font-size:72px;font-weight:900;line-height:1.2;margin-top:10px}
+.kpi-v small{font-size:30px}
+/* ---- フリースクール ---- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.pillar{display:flex;gap:24px;align-items:center}
+.eq{display:flex;align-items:center;gap:22px;margin-top:48px;background:var(--sub);border-radius:24px;padding:30px 40px}
+.eq-l{font-size:32px;font-weight:700;line-height:1.4;margin-right:16px}.eq-l span{font-size:24px;color:var(--ink7);font-weight:500}
+.eq-b{flex:1;background:#fff;border-radius:16px;padding:18px 20px;text-align:center}
+.eq-b span{display:block;font-size:26px;font-weight:700;color:var(--ink7)}.eq-b b{font-size:56px;font-weight:900}
+.eq-b.y{background:var(--y)}.eq-b.y span{color:var(--ink)}
+.eq-op{font-size:64px;font-weight:900}
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:auto}
+.f3{display:flex;flex-direction:column;gap:4px;border-left:6px solid var(--g);padding-left:22px}
+.f3 b{font-size:36px}.f3 span{font-size:27px;color:var(--ink8)}
+/* ---- ちいがく ---- */
+.hb{display:grid;grid-template-columns:170px 1fr 270px;align-items:center;gap:18px;margin-top:22px}
+.hb-l{font-size:27px;font-weight:700}
+.hb-track{height:44px;background:#fff;border-radius:8px;overflow:hidden}
+.hb-bar{height:100%;background:var(--g);border-radius:8px}.hb-bar.gray{background:#B0B0B0}
+.hb b{font-size:36px;font-weight:900;text-align:right}.hb b.g{color:var(--l9)}
+.steps3{display:flex;align-items:center;gap:16px;margin-top:20px}
+.steps3>div{flex:1;background:#fff;border-radius:16px;padding:16px;text-align:center;display:flex;flex-direction:column}
+.steps3 span{font-size:24px;color:var(--ink7);font-weight:700}.steps3 b{font-size:54px;font-weight:900;line-height:1.2}.steps3 em{font-style:normal;font-size:22px;color:var(--ink7)}
+.steps3>i{width:40px;color:var(--l9)}.steps3>i svg{width:40px;height:40px;fill:currentColor}
+/* ---- サポート校 ---- */
+.track{display:grid;grid-template-columns:240px repeat(3,1fr);grid-template-rows:auto repeat(3,1fr);gap:16px;align-items:stretch}
+.yr{background:var(--g);border-radius:12px;text-align:center;padding:10px 0;font-size:30px}
+.rl{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}
+.seg{background:#fff;border:3px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;padding:10px;line-height:1.4}
+.seg.strong{background:var(--l50);border-color:var(--l9);font-weight:700}
+.fact{display:flex;flex-direction:column;gap:4px;background:var(--sub);border-radius:20px;padding:18px 30px}
+.fact span{font-size:26px;font-weight:700;color:var(--l9)}.fact b{font-size:33px;line-height:1.4}
+/* ---- 留学 ---- */
+.stairs{position:relative;display:flex;align-items:flex-end;gap:24px}
+.stp{flex:1;border-radius:24px;padding:34px;display:flex;flex-direction:column;gap:10px}
+.s1{background:var(--sub);height:62%}.s2{background:var(--l50);height:100%;border:3px solid var(--l9)}
+.stp-n{font-size:26px;font-weight:900;color:var(--l9);margin-top:10px}.stp-t{font-size:44px;font-weight:900}.stp-d{font-size:28px;line-height:1.6;color:var(--ink8)}
+.funnel{display:flex;align-items:center;gap:20px;margin-top:18px}
+.fn{display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:18px;padding:16px}
+.fn b{font-size:64px;font-weight:900;line-height:1.1}.fn>span{font-size:24px;font-weight:700}
+.fn.a{flex:2;background:var(--g)}.fn.b{flex:1;background:var(--y)}
+/* ---- 競合 ---- */
+.cmp{width:100%;border-collapse:separate;border-spacing:0 12px;margin-top:30px}
+.cmp th,.cmp td{font-size:29px;line-height:1.45;text-align:left;padding:28px 28px;vertical-align:middle}
+.cmp thead th{font-size:26px;color:var(--ink7);padding-top:0;padding-bottom:0}
+.cmp tbody th{background:var(--sub);border-radius:16px 0 0 16px;width:30%;font-weight:700}
+.cmp tbody th small{font-size:22px;font-weight:500;margin:0}
+.cmp tbody td{background:var(--sub)}
+.cmp tbody td.us{background:var(--l50);font-weight:700;border-radius:0 16px 16px 0}
+.cmp thead th.us{color:var(--l9)}
+/* ---- 売上 ---- */
+.minibars{display:flex;align-items:flex-end;gap:22px;margin-top:20px;height:230px}
+.minibars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.minibars b{font-size:34px;font-weight:900}
+.mb{display:block;width:70%;background:var(--l9);border-radius:6px 6px 0 0}
+.minibars em{font-style:normal;font-size:24px;color:var(--ink7)}
+/* ---- 資金 ---- */
+.money{display:grid;grid-template-columns:150px 1fr;gap:28px 24px;align-items:center;margin-top:50px}
+.m-l{font-size:34px;font-weight:700}
+.hrow{display:flex;gap:8px;height:130px}
+.hs{display:flex;flex-direction:column;justify-content:center;padding:0 26px;border-radius:14px;white-space:nowrap;overflow:hidden}
+.hs span{font-size:27px;font-weight:700}.hs b{font-size:46px;font-weight:900}
+.hs.g{background:var(--g)}.hs.l{background:var(--ll)}.hs.s{background:var(--sub)}.hs.y{background:var(--y)}
+.hs.focus{box-shadow:inset 0 0 0 5px var(--ink)}
+/* ---- リスク ---- */
+.risk{display:flex;flex-direction:column;gap:14px;margin-top:40px}
+.rk-h,.rk{display:grid;grid-template-columns:230px 1fr 1fr;gap:30px;align-items:center}
+.rk-h{font-size:24px;font-weight:700;color:var(--ink7);padding:0 30px}
+.rk{background:var(--sub);border-radius:18px;padding:22px 30px}
+.rk b{font-size:32px;font-weight:900;color:var(--l9)}
+.rk p{font-size:28px;line-height:1.5}
+.rk-a{display:flex;align-items:center;gap:12px;font-weight:700}
+.rk-a svg{width:34px;height:34px;flex:none;fill:var(--l9)}
+/* ---- スケジュール ---- */
+.ms{position:relative;flex:1;margin-top:20px}
+.ms-svg{position:absolute;left:0;right:0;top:calc(50% - 20px);width:100%;height:40px}
+.ms-i{position:absolute;top:0;bottom:0;width:0;display:flex;justify-content:center}
+.ms-i .tl-dot{left:-18px}
+.ms-c{position:absolute;width:300px;text-align:center}
+.ms-i.up .ms-c{bottom:calc(50% + 34px)}.ms-i.dn .ms-c{top:calc(50% + 34px)}
+.ms-d{font-size:28px;font-weight:900;color:var(--ink7)}
+.ms-t{font-size:32px;font-weight:700;line-height:1.4;margin-top:6px}
+.ms-i.key .ms-d{color:var(--l9)}.ms-i.key .ms-t{background:var(--y);border-radius:12px;padding:6px 10px}
+.foot-note{font-size:28px;background:var(--l50);border-radius:18px;padding:22px 34px}
+/* ---- 締め ---- */
+.closing h2{font-size:64px;color:#fff;margin-top:10px}
+.cl-tag{font-size:28px;font-weight:700;color:var(--g)}
+.future{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
+.fc{background:#fff;color:var(--ink);border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;gap:8px}
+.fc span{font-size:24px;font-weight:900;color:var(--l9)}.fc b{font-size:48px;font-weight:900}.fc p{font-size:29px;line-height:1.6}
+.fc.g{background:var(--g)}.fc.g span{color:var(--l10)}
+.cl-copy{margin-top:auto;font-size:46px;font-weight:700;color:var(--y);line-height:1.5}
+.cl-copy span{display:block;font-size:30px;color:#fff;font-weight:500}
+/* ---- 操作 ---- */
+#nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:6px 16px;font:14px sans-serif;opacity:0;transition:opacity .3s;z-index:5}
+body:hover #nav{opacity:1}
+#nav button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:2px 10px}
+#notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:28vh;overflow:auto;background:#111;color:#eee;font:17px/1.7 sans-serif;padding:16px 26px;z-index:6}
+body.show-notes #notes{display:block}
+@media (prefers-reduced-motion:reduce){.r,.pop,.pp,.flowline{opacity:1!important;animation:none!important}.bar,.hs,.hb-bar,.mb{animation:none!important}.draw{stroke-dashoffset:0!important;animation:none!important}.mk{background-size:100% 100%!important;animation:none!important}.arc{stroke-dashoffset:var(--v)!important;animation:none!important}.slide{transition:none}}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  #deck{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;break-after:page;transition:none}
+  .r,.pop,.pp,.flowline{opacity:1!important;animation:none!important}
+  .bar,.hs,.hb-bar,.mb{animation:none!important}.draw{stroke-dashoffset:0!important;animation:none!important}
+  .mk{background-size:100% 100%!important;animation:none!important}.arc{stroke-dashoffset:var(--v)!important;animation:none!important}
+  #nav,#notes{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}</style></head><body>
+<div id="deck">
+<section class="slide cover" data-notes="本日は、2027年3月に設立予定の株式会社BeanCodeの事業計画をご説明します。" aria-label="スライド 1">
+
+  <div class="cover-l">
+    <p class="r cover-tag" style="--i:0;">日本政策金融公庫　創業融資のご相談資料</p>
+    <h1 class="r " style="--i:1;">株式会社BeanCode<br>事業計画のご説明</h1>
+    <p class="r cover-copy" style="--i:2;">学校に行けなくても、<br>世界に行ける。</p>
+    <p class="r cover-meta" style="--i:3;">代表取締役（予定）遠藤 大樹<br>2027年3月設立予定｜2026年12月版</p>
+  </div><div class="orbit"><svg class="orbit-lines" viewBox="0 0 600 600" aria-hidden="true"><line class="draw" pathLength="1" style="--i:3" x1="300" y1="300" x2="300" y2="90" stroke="#78C802" stroke-width="4"/><line class="draw" pathLength="1" style="--i:3.5" x1="300" y1="300" x2="520" y2="300" stroke="#78C802" stroke-width="4"/><line class="draw" pathLength="1" style="--i:4" x1="300" y1="300" x2="300" y2="510" stroke="#78C802" stroke-width="4"/><line class="draw" pathLength="1" style="--i:4.5" x1="300" y1="300" x2="80" y2="300" stroke="#78C802" stroke-width="4"/><circle class="draw" pathLength="1" style="--i:2" cx="300" cy="300" r="215" fill="none" stroke="#78C802" stroke-width="3" stroke-dasharray="1"/></svg><div class="orbit-core pop" style="--i:2">Bean<br>Code</div><div class="orbit-node pop" style="--i:4;left:300px;top:90px"><span class="ic " style="width:120px;height:120px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M5 13.18v4L12 21l7-3.82v-4L12 17zM12 3 1 9l11 6 9-4.91V17h2V9z"></path></svg></span><span class="on-l">フリースクール</span></div><div class="orbit-node pop" style="--i:4.5;left:520px;top:300px"><span class="ic " style="width:120px;height:120px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M8.4 18.2c.38.5.6 1.12.6 1.8 0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3c.44 0 .85.09 1.23.26l1.41-1.77a4.5 4.5 0 0 1-1.09-3.69l-2.03-.68A2.997 2.997 0 0 1 0 9.5c0-1.66 1.34-3 3-3s3 1.34 3 3c0 .07 0 .14-.01.21l2.03.68a4.47 4.47 0 0 1 3.22-2.32V5.91A3.02 3.02 0 0 1 9 3c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.4-.96 2.57-2.25 2.91v2.16c1.4.23 2.58 1.11 3.22 2.32L18 9.71V9.5c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3c-1.06 0-1.98-.55-2.52-1.37l-2.03.68a4.49 4.49 0 0 1-1.09 3.69l1.41 1.77Q17.34 17 18 17c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3c0-.68.22-1.3.6-1.8l-1.41-1.77c-1.35.75-3.01.76-4.37 0z"></path></svg></span><span class="on-l">ちいさな学校ネット</span></div><div class="orbit-node pop" style="--i:5;left:300px;top:510px"><span class="ic " style="width:120px;height:120px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2m-6 0h-4V4h4z"></path></svg></span><span class="on-l">通信制サポート校</span></div><div class="orbit-node pop" style="--i:5.5;left:80px;top:300px"><span class="ic " style="width:120px;height:120px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M2.5 19h19v2h-19zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49s7.12-1.9 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85"></path></svg></span><span class="on-l">留学エージェント</span></div></div>
+</section>
+<section class="slide std" data-notes="最初に結論です。黒字で回っているフリースクールを土台に4つの事業を展開し、ご相談する300万円は7年で返済する計画です。" aria-label="スライド 2">
+<p class="chap">はじめに</p><h2 class="r " style="--i:0;">黒字のフリースクールを土台に4事業を展開し、<br>300万円を7年で返済します</h2>
+  <div class="three">
+    <div class="r pt" style="--i:2;"><p class="pt-n">01</p><p class="pt-t">実績があります</p><p class="pt-v"><span class="cnt" data-to="24" data-dec="0">24</span><small>万円</small></p><p class="pt-d">フリースクールの月の純利益（平均）。2026年4月開校、半年で黒字</p></div><div class="r pt" style="--i:3;"><p class="pt-n">02</p><p class="pt-t">事業がつながります</p><p class="pt-v"><span class="cnt" data-to="4" data-dec="0">4</span><small>事業</small></p><p class="pt-d">小・中学生から高校生、そして海外まで、一つの会社で支えます</p></div><div class="r pt" style="--i:4;"><p class="pt-n">03</p><p class="pt-t">返済できます</p><p class="pt-v"><span class="cnt" data-to="7" data-dec="0">7</span>〜<span class="cnt" data-to="14" data-dec="0">14</span><small>倍</small></p><p class="pt-d">返済に使えるお金 ÷ 元金返済（試算）</p></div>
+  </div>
+  <div class="r strip" style="--i:6;">
+    <div><span>必要な資金</span><b>約450万円</b></div><div><span>ご相談したい融資</span><b>300万円・7年</b></div><div><span>会社の設立</span><b>2027年3月</b></div>
+  </div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">02</p></section>
+<section class="slide divider" data-notes="" aria-label="スライド 3">
+
+  <p class="dv-no pop" style="--i:0">01</p><div><h2 class="r " style="--i:1;">なぜ、この事業か</h2>
+  <ul class="dv-list"><li class="r " style="--i:2;">創業の動機</li><li class="r " style="--i:3;">市場の環境</li><li class="r " style="--i:4;">代表者の強み</li></ul></div>
+</section>
+<section class="slide std" data-notes="原点は教員時代の経験です。子どもは安心できる環境と信じてくれる大人がいれば自分で育つ、と実感してきました。" aria-label="スライド 4">
+<p class="chap">なぜ、この事業か</p><p class="kicker r" style="--i:0">創業の動機</p>
+  <div class="vcenter"><blockquote class="r quote" style="--i:1;">子どもは、<span class="mk" style="--i:3">安心できる環境と信じてくれる大人</span>がいれば、<br>自分で育つ。</blockquote>
+  <div class="two-col">
+    <div class="r col" style="--i:4;"><p class="col-t">教員として見てきた現実</p><p>高校教員の9年間で、先生が雑務に追われる姿と、合わない環境を選び直せない子どもを見てきました。</p></div>
+    <div class="r col" style="--i:5;"><p class="col-t">フリースクールでの手応え</p><p>2026年4月に開校。不安そうだった保護者が、子どもの笑顔とともに安心していく姿を見ています。</p></div>
+  </div>
+  <div class="r goal" style="--i:7;"><span class="ic dark" style="width:84px;height:84px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"></path></svg></span><p><span>目指す姿</span>50歳までに、生徒も保護者も先生も、みんなが笑顔でい続けられる学校をつくる</p></div></div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">04</p></section>
+<section class="slide std" data-notes="不登校の小・中学生は全国で約35万人と過去最多です。東京都の中学生ではおよそ13人に1人です。※公庫提出前に原本の数字を再確認します。" aria-label="スライド 5">
+<p class="chap">なぜ、この事業か</p><h2 class="r " style="--i:0;">不登校の小・中学生は、過去最多の約35万人です</h2><p class="r lead" style="--i:1;">12年連続で増えています。学校に戻る以外の学びの場が必要とされています。</p>
+  <div class="split">
+    <div class="r hero" style="--i:2;"><p class="hero-l">全国の不登校の小・中学生（令和6年度）</p><p class="hero-v"><span class="cnt" data-to="353970" data-dec="0">353,970</span><small>人</small></p><p class="hero-d">12年連続で増加し、過去最多</p></div>
+    <div class="side">
+      <div class="r panel" style="--i:3;"><p class="panel-t">東京都の中学生では、<b>およそ13人に1人</b></p><div class="people"><span class="pp " style="--i:4"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:4.15"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:4.3"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:4.45"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:4.6"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:4.75"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:4.9"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:5.05"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:5.2"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:5.35"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:5.5"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp " style="--i:5.65"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span><span class="pp hi" style="--i:5.8"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg></span></div></div>
+      <div class="r panel row" style="--i:6;"><svg class="ring" viewBox="0 0 300 300" role="img">
+  <circle cx="150" cy="150" r="120" fill="none" stroke="#E6E6E6" stroke-width="34"/>
+  <circle class="arc" style="--i:7;--c:753.9822368615503;--v:563.9787131724396" cx="150" cy="150" r="120" fill="none" stroke="#507500" stroke-width="34" stroke-linecap="butt" transform="rotate(-90 150 150)" stroke-dasharray="753.9822368615503" stroke-dashoffset="563.9787131724396"/>
+  <text x="150" y="168" text-anchor="middle" class="ring-t">25.2%</text></svg><p class="panel-t">東京都の中学校で、不登校から<br>学校に戻った割合は<b>25.2%</b></p></div>
+    </div>
+  </div>
+  <p class="src">出典：文部科学省・東京都教育委員会「令和6年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査」（2025年10月）。東京都の公立小・中学校の不登校は31,335人</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">05</p></section>
+<section class="slide std" data-notes="通信制高校の生徒は約1.7倍になり、高校生のおよそ10人に1人です。" aria-label="スライド 6">
+<p class="chap">なぜ、この事業か</p><h2 class="r " style="--i:0;">通信制高校の生徒は、10年あまりで約1.7倍に</h2><p class="r lead" style="--i:1;">全日制・定時制が減る中で、通信制だけが増え続けています。</p>
+  <div class="split wide-l">
+    <figure class="r fig" style="--i:1;"><figcaption>通信制高校の生徒数（全国）</figcaption>
+      <svg class="chart" viewBox="0 0 1000 600" role="img"><line x1="10" y1="510" x2="990" y2="510" stroke="#949494" stroke-width="3"/><rect class="bar" style="--i:2" x="59" y="284.50874999999996" width="147" height="225.49125" rx="6" fill="#C9EA9A"/><text class="r sv-val" style="--i:4" x="132.5" y="268.50874999999996" text-anchor="middle">180,393人</text><text class="sv-cat" x="132.5" y="552" text-anchor="middle">2015年度</text><rect class="bar" style="--i:3" x="304" y="147.39124999999996" width="147" height="362.60875000000004" rx="6" fill="#C9EA9A"/><text class="r sv-val" style="--i:5" x="377.5" y="131.39124999999996" text-anchor="middle">290,087人</text><text class="sv-cat" x="377.5" y="552" text-anchor="middle">2024年度</text><rect class="bar" style="--i:4" x="549" y="128.50374999999997" width="147" height="381.49625000000003" rx="6" fill="#C9EA9A"/><text class="r sv-val" style="--i:6" x="622.5" y="112.50374999999997" text-anchor="middle">305,197人</text><text class="sv-cat" x="622.5" y="552" text-anchor="middle">2025年度</text><rect class="bar" style="--i:5" x="794" y="120.25999999999999" width="147" height="389.74" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:7" x="867.5" y="104.25999999999999" text-anchor="middle">311,792人</text><text class="sv-cat" x="867.5" y="552" text-anchor="middle">2026年度</text><text class="sv-cat" x="867.5" y="584" text-anchor="middle">（速報）</text></svg></figure>
+    <div class="side center">
+      <div class="r big-call" style="--i:6;"><p class="bc-v">約<span class="cnt" data-to="1.7" data-dec="1">1.7</span><small>倍</small></p><p class="bc-d">2015年度 → 2026年度</p></div>
+      <div class="r big-call" style="--i:7;"><p class="bc-v"><span class="cnt" data-to="9.6" data-dec="1">9.6</span><small>%</small></p><p class="bc-d">高校生のうち通信制に通う割合（2025年度）。約10人に1人</p></div>
+    </div>
+  </div>
+  <p class="src">出典：文部科学省「学校基本調査」「高等学校教育の現状について」（2026年8月）。2015・2024年度はリクルート進学総研のまとめ</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">06</p></section>
+<section class="slide std" data-notes="国の目標どおりなら、高校生の留学は今の約3.4倍になります。" aria-label="スライド 7">
+<p class="chap">なぜ、この事業か</p><h2 class="r " style="--i:0;">国は2033年に、高校生の留学を年12万人にする目標です</h2><p class="r lead" style="--i:1;">高校生の留学はコロナ後に回復している途中です。</p>
+  <div class="split wide-l">
+    <figure class="r fig" style="--i:1;"><figcaption>高校生の留学（3か月未満の研修旅行を含む）</figcaption>
+      <svg class="chart" viewBox="0 0 900 600" role="img"><line x1="10" y1="510" x2="890" y2="510" stroke="#949494" stroke-width="3"/><rect class="bar" style="--i:2" x="81.66666666666666" y="410.35714285714283" width="150" height="99.64285714285715" rx="6" fill="#C9EA9A"/><text class="r sv-val" style="--i:4" x="156.66666666666666" y="394.35714285714283" text-anchor="middle">3.1万人</text><text class="sv-cat" x="156.66666666666666" y="552" text-anchor="middle">令和3年度</text><rect class="bar" style="--i:3" x="375" y="397.5" width="150" height="112.5" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:5" x="450" y="381.5" text-anchor="middle">3.5万人</text><text class="sv-cat" x="450" y="552" text-anchor="middle">令和5年度</text><rect class="bar" style="--i:4" x="668.3333333333333" y="124.28571428571433" width="150" height="385.71428571428567" rx="6" fill="#3E5A00"/><text class="r sv-val" style="--i:6" x="743.3333333333333" y="108.28571428571433" text-anchor="middle">12.0万人</text><text class="sv-cat" x="743.3333333333333" y="552" text-anchor="middle">2033年</text><text class="sv-cat" x="743.3333333333333" y="584" text-anchor="middle">国の目標</text></svg></figure>
+    <div class="side center">
+      <div class="r big-call" style="--i:6;"><p class="bc-v">約<span class="cnt" data-to="3.4" data-dec="1">3.4</span><small>倍</small></p><p class="bc-d">国の目標と、令和5年度の差</p></div>
+      <div class="r note" style="--i:7;"><span class="ic " style="width:72px;height:72px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39"></path></svg></span><p>費用を抑えられるセブ島と、アジアの教育先進都市シンガポールは、<b>「最初の一歩」の行き先</b>として選ばれる余地があると考えています（当社の見立て）。</p></div>
+    </div>
+  </div>
+  <p class="src">出典：文部科学省「令和5年度 高等学校等における国際交流等の状況調査」（2025年3月）、教育未来創造会議 第二次提言（2023年4月）</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">07</p></section>
+<section class="slide std" data-notes="学校との連携、プログラミング・AI教育、海外プログラムを、外注せずに自分たちで提供できます。" aria-label="スライド 8">
+<p class="chap">なぜ、この事業か</p><h2 class="r " style="--i:0;">教育×IT×海外を一人で持つことが、<br>4事業をつなぐ力です</h2>
+  <div class="split">
+    <div class="venn">
+      <div class="vc v1 pop" style="--i:2"><span>教育</span></div><div class="vc v2 pop" style="--i:3"><span>IT</span></div><div class="vc v3 pop" style="--i:4"><span>海外</span></div>
+      <div class="vcore pop" style="--i:6">代表<br>遠藤大樹</div>
+    </div>
+    <div class="side">
+      <div class="r line-item" style="--i:5;"><span class="ic " style="width:88px;height:88px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M5 13.18v4L12 21l7-3.82v-4L12 17zM12 3 1 9l11 6 9-4.91V17h2V9z"></path></svg></span><div><p class="li-t">教育</p><p class="li-d">高校教員9年。在籍校と連携し、出席扱いの相談や報告書をつくれる</p></div></div><div class="r line-item" style="--i:6;"><span class="ic " style="width:88px;height:88px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2H0c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2zM4 5h16v11H4zm8 14c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1"></path></svg></span><div><p class="li-t">IT</p><p class="li-d">31歳でプログラミングを習得。100名以上を指導し、企業研修の講師も務める</p></div></div><div class="r line-item" style="--i:7;"><span class="ic " style="width:88px;height:88px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39"></path></svg></span><div><p class="li-t">海外</p><p class="li-d">セブ島に約2年半。先生向けセブ島留学を立ち上げ、200名以上が参加</p></div></div>
+    </div>
+  </div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">08</p></section>
+<section class="slide std" data-notes="教育・IT・海外の経験を経て、2026年にフリースクールを開校し、2027年3月に法人化します。" aria-label="スライド 9">
+<p class="chap">なぜ、この事業か</p><h2 class="r " style="--i:0;">教員からIT・海外を経て、2026年にフリースクールを開校しました</h2>
+  <div class="tline">
+    <svg class="tl-svg" viewBox="0 0 1680 40" preserveAspectRatio="none" aria-hidden="true"><line class="draw" pathLength="1" style="--i:1" x1="168" y1="20" x2="1512" y2="20" stroke="#949494" stroke-width="4"/></svg>
+    <div class="tl-i up "><div class="r tl-card" style="--i:2;"><p class="tl-d">2012〜2021年</p><p class="tl-t">高校教員 9年</p><p class="tl-s">授業・部活動・生徒会・文化祭（来場5,000人）</p></div><span class="tl-dot pop" style="--i:1.5"></span></div><div class="tl-i dn "><div class="r tl-card" style="--i:3;"><p class="tl-d">2021〜2024年</p><p class="tl-t">IT教育企業</p><p class="tl-s">エンジニア講師・PM。セブ島に約2年半</p></div><span class="tl-dot pop" style="--i:2.5"></span></div><div class="tl-i up "><div class="r tl-card" style="--i:4;"><p class="tl-d">2024年〜</p><p class="tl-t">フリーランス</p><p class="tl-s">企業研修の講師・PM、システム開発</p></div><span class="tl-dot pop" style="--i:3.5"></span></div><div class="tl-i dn "><div class="r tl-card" style="--i:5;"><p class="tl-d">2026年4月</p><p class="tl-t">フリースクール開校</p><p class="tl-s">三鷹市牟礼。半年で黒字に</p></div><span class="tl-dot pop" style="--i:4.5"></span></div><div class="tl-i up key"><div class="r tl-card" style="--i:6;"><p class="tl-d">2027年3月</p><p class="tl-t">BeanCode 設立</p><p class="tl-s">4事業を一つの会社に</p></div><span class="tl-dot pop" style="--i:5.5"></span></div>
+  </div>
+  <div class="r bar-note" style="--i:8;"><span class="ic " style="width:64px;height:64px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m16 6 2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"></path></svg></span><p><b>経営：</b>小さく始めて黒字で回す。セブ島の留学サービスなど、事業の立ち上げと採用の経験も複数あります。</p></div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">09</p></section>
+<section class="slide divider" data-notes="" aria-label="スライド 10">
+
+  <p class="dv-no pop" style="--i:0">02</p><div><h2 class="r " style="--i:1;">何をする会社か</h2>
+  <ul class="dv-list"><li class="r " style="--i:2;">4つの事業のつながり</li><li class="r " style="--i:3;">これまでの実績</li><li class="r " style="--i:4;">事業ごとの中身</li><li class="r " style="--i:5;">競合との違い</li></ul></div>
+</section>
+<section class="slide std" data-notes="フリースクールで型をつくり、ちいがくで広げ、サポート校で高校までつなぎ、留学で海外に送り出します。" aria-label="スライド 11">
+<p class="chap">何をする会社か</p><h2 class="r " style="--i:0;">子どもの成長に合わせて、4つの事業がつながります</h2>
+  <div class="journey">
+    <svg class="jr-svg" viewBox="0 0 1680 200" aria-hidden="true"><path class="draw" pathLength="1" style="--i:1" d="M 210 100 L 1470 100" stroke="#78C802" stroke-width="6" fill="none"/>
+      <path class="flowline" d="M 210 100 L 1470 100" stroke="#3E5A00" stroke-width="6" fill="none"/></svg>
+    <div class="jr-n" style="left:210px">
+      <div class="pop" style="--i:2"><span class="ic " style="width:150px;height:150px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M5 13.18v4L12 21l7-3.82v-4L12 17zM12 3 1 9l11 6 9-4.91V17h2V9z"></path></svg></span></div>
+      <p class="r jr-no" style="--i:3;">01</p><p class="r jr-t" style="--i:3;">フリースクール</p><p class="r jr-r" style="--i:3.3;">型をつくる</p>
+      <p class="r jr-w" style="--i:3.6;">小・中学生<span>｜運営中</span></p><p class="r jr-rev" style="--i:3.9;">収益：月謝</p></div><div class="jr-n" style="left:630px">
+      <div class="pop" style="--i:2.6"><span class="ic " style="width:150px;height:150px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M8.4 18.2c.38.5.6 1.12.6 1.8 0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3c.44 0 .85.09 1.23.26l1.41-1.77a4.5 4.5 0 0 1-1.09-3.69l-2.03-.68A2.997 2.997 0 0 1 0 9.5c0-1.66 1.34-3 3-3s3 1.34 3 3c0 .07 0 .14-.01.21l2.03.68a4.47 4.47 0 0 1 3.22-2.32V5.91A3.02 3.02 0 0 1 9 3c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.4-.96 2.57-2.25 2.91v2.16c1.4.23 2.58 1.11 3.22 2.32L18 9.71V9.5c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3c-1.06 0-1.98-.55-2.52-1.37l-2.03.68a4.49 4.49 0 0 1-1.09 3.69l1.41 1.77Q17.34 17 18 17c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3c0-.68.22-1.3.6-1.8l-1.41-1.77c-1.35.75-3.01.76-4.37 0z"></path></svg></span></div>
+      <p class="r jr-no" style="--i:3.6;">02</p><p class="r jr-t" style="--i:3.6;">ちいさな学校ネット</p><p class="r jr-r" style="--i:3.9;">型を広げる</p>
+      <p class="r jr-w" style="--i:4.2;">学校を開きたい人<span>｜2027年1月〜</span></p><p class="r jr-rev" style="--i:4.5;">収益：提携料・開業支援</p></div><div class="jr-n" style="left:1050px">
+      <div class="pop" style="--i:3.2"><span class="ic " style="width:150px;height:150px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2m-6 0h-4V4h4z"></path></svg></span></div>
+      <p class="r jr-no" style="--i:4.2;">03</p><p class="r jr-t" style="--i:4.2;">通信制サポート校</p><p class="r jr-r" style="--i:4.5;">高校までつなぐ</p>
+      <p class="r jr-w" style="--i:4.8;">高校生<span>｜2028年4月開校</span></p><p class="r jr-rev" style="--i:5.1;">収益：入学金・授業料</p></div><div class="jr-n" style="left:1470px">
+      <div class="pop" style="--i:3.8"><span class="ic " style="width:150px;height:150px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M2.5 19h19v2h-19zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49s7.12-1.9 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85"></path></svg></span></div>
+      <p class="r jr-no" style="--i:4.8;">04</p><p class="r jr-t" style="--i:4.8;">留学エージェント</p><p class="r jr-r" style="--i:5.1;">世界へ送り出す</p>
+      <p class="r jr-w" style="--i:5.4;">小学生〜大学生<span>｜販売中</span></p><p class="r jr-rev" style="--i:5.699999999999999;">収益：紹介料・運営費</p></div>
+  </div>
+  <div class="r base" style="--i:7;"><span class="ic soft" style="width:72px;height:72px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0zm10 5h4v2h-4zm0 0h4v2h-4z"></path><path d="M10 16v-1H3.01L3 19c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2v-4h-7v1zm10-9h-4.01V5l-2-2h-4l-2 2v2H4c-1.1 0-2 .9-2 2v3c0 1.11.89 2 2 2h6v-2h4v2h6c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2m-6 0h-4V5h4z"></path></svg></span><p><b>土台：受託事業（法人研修など）</b>　代表の生活費は受託の収入でまかない、会社の資金繰りに頼りません。</p></div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">11</p></section>
+<section class="slide std" data-notes="生徒は全員ネット検索から入学しています。東京都の利用者助成の対象施設でもあります。" aria-label="スライド 12">
+<p class="chap">何をする会社か</p><h2 class="r " style="--i:0;">開校から半年で生徒5名、<br>月の純利益は平均24万円です</h2>
+  <div class="split">
+    <figure class="r fig" style="--i:1;"><figcaption>フリースクールの生徒数（定員10名）</figcaption>
+      <svg class="chart" viewBox="0 0 900 600" role="img"><line x1="10" y1="510" x2="890" y2="510" stroke="#949494" stroke-width="3"/><rect class="bar" style="--i:2" x="32" y="445.7142857142857" width="66" height="64.28571428571428" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:4" x="65" y="429.7142857142857" text-anchor="middle">1名</text><text class="sv-cat" x="65" y="552" text-anchor="middle">26/6</text><rect class="bar" style="--i:3" x="142" y="317.14285714285717" width="66" height="192.85714285714283" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:5" x="175" y="301.14285714285717" text-anchor="middle">3名</text><text class="sv-cat" x="175" y="552" text-anchor="middle">7</text><rect class="bar" style="--i:4" x="252" y="188.57142857142856" width="66" height="321.42857142857144" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:6" x="285" y="172.57142857142856" text-anchor="middle">5名</text><text class="sv-cat" x="285" y="552" text-anchor="middle">8</text><rect class="bar" style="--i:5" x="362" y="188.57142857142856" width="66" height="321.42857142857144" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:7" x="395" y="172.57142857142856" text-anchor="middle">5名</text><text class="sv-cat" x="395" y="552" text-anchor="middle">9</text><rect class="bar" style="--i:6" x="472" y="188.57142857142856" width="66" height="321.42857142857144" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:8" x="505" y="172.57142857142856" text-anchor="middle">5名</text><text class="sv-cat" x="505" y="552" text-anchor="middle">10</text><rect class="bar" style="--i:7" x="582" y="188.57142857142856" width="66" height="321.42857142857144" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:9" x="615" y="172.57142857142856" text-anchor="middle">5名</text><text class="sv-cat" x="615" y="552" text-anchor="middle">11</text><rect class="bar" style="--i:8" x="692" y="188.57142857142856" width="66" height="321.42857142857144" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:10" x="725" y="172.57142857142856" text-anchor="middle">5名</text><text class="sv-cat" x="725" y="552" text-anchor="middle">12</text><rect class="bar" style="--i:9" x="802" y="124.28571428571433" width="66" height="385.71428571428567" rx="6" fill="#C9EA9A"/><text class="r sv-val" style="--i:11" x="835" y="108.28571428571433" text-anchor="middle">6名</text><text class="sv-cat" x="835" y="552" text-anchor="middle">27/1</text><text class="sv-cat" x="835" y="584" text-anchor="middle">見込み</text></svg></figure>
+    <div class="kpis">
+      <div class="r kpi" style="--i:3;"><p class="kpi-l">月の純利益（平均）</p><p class="kpi-v"><span class="cnt" data-to="24" data-dec="0">24</span><small>万円</small></p></div><div class="r kpi" style="--i:4;"><p class="kpi-l">開校からの純利益</p><p class="kpi-v"><span class="cnt" data-to="124" data-dec="0">124</span><small>万円</small></p></div><div class="r kpi" style="--i:5;"><p class="kpi-l">入学の経路</p><p class="kpi-v">全員<small>ネット検索</small></p></div><div class="r kpi" style="--i:6;"><p class="kpi-l">東京都の利用者助成</p><p class="kpi-v">対象<small>施設</small></p></div>
+    </div>
+  </div>
+  <p class="src">開校からの純利益の合計は1,243,116円（売上は2026年7月から）。月謝6万円、運営費は月5〜10万円</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">12</p></section>
+<section class="slide std" data-notes="都内のフリースクールの授業料の平均は月43,004円です。助成を使えば、平均に近い負担で通えます。" aria-label="スライド 13">
+<p class="chap">何をする会社か</p><p class="kicker r" style="--i:0">事業01　フリースクール（B.Bgarden）</p>
+  <h2 class="r " style="--i:0;">英語×プログラミング×コーチングで、<br>子どもが自分で育つ場をつくります</h2>
+  <div class="pillars"><div class="r pillar" style="--i:2;"><span class="ic " style="width:96px;height:96px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"></path></svg></span><div><p class="li-t">英語</p><p class="li-d">英会話教室の講師と連携</p></div></div><div class="r pillar" style="--i:3;"><span class="ic " style="width:96px;height:96px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"></path></svg></span><div><p class="li-t">プログラミング</p><p class="li-d">代表が直接教える</p></div></div><div class="r pillar" style="--i:4;"><span class="ic " style="width:96px;height:96px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M13 8.57a1.43 1.43 0 1 0 0 2.86 1.43 1.43 0 0 0 0-2.86"></path><path d="M13 3C9.25 3 6.2 5.94 6.02 9.64L4.1 12.2a.5.5 0 0 0 .4.8H6v3c0 1.1.9 2 2 2h1v3h7v-4.68A6.999 6.999 0 0 0 13 3m3 7c0 .13-.01.26-.02.39l.83.66c.08.06.1.16.05.25l-.8 1.39c-.05.09-.16.12-.24.09l-.99-.4c-.21.16-.43.29-.67.39L14 13.83c-.01.1-.1.17-.2.17h-1.6c-.1 0-.18-.07-.2-.17l-.15-1.06c-.25-.1-.47-.23-.68-.39l-.99.4c-.09.03-.2 0-.25-.09l-.8-1.39a.19.19 0 0 1 .05-.25l.84-.66c-.01-.13-.02-.26-.02-.39s.02-.27.04-.39l-.85-.66c-.08-.06-.1-.16-.05-.26l.8-1.38c.05-.09.15-.12.24-.09l1 .4c.2-.15.43-.29.67-.39L12 6.17c.02-.1.1-.17.2-.17h1.6c.1 0 .18.07.2.17l.15 1.06c.24.1.46.23.67.39l1-.4c.09-.03.2 0 .24.09l.8 1.38a.2.2 0 0 1-.05.26l-.85.66c.03.12.04.25.04.39"></path></svg></span><div><p class="li-t">コーチング</p><p class="li-d">一人ひとりの成長の設計図を保護者と描く</p></div></div></div>
+  <div class="eq">
+    <p class="r eq-l" style="--i:5;">保護者の負担<br><span>東京都の助成を使う場合</span></p>
+    <div class="r eq-b" style="--i:5.5;"><span>月謝</span><b>6万円</b></div><p class="r eq-op" style="--i:6;">−</p>
+    <div class="r eq-b" style="--i:6.5;"><span>都の助成</span><b>最大2万円</b></div><p class="r eq-op" style="--i:7;">＝</p>
+    <div class="r eq-b y" style="--i:7.5;"><span>実質の負担</span><b>約4万円</b></div>
+  </div>
+  <div class="facts3"><div class="r f3" style="--i:8;"><b>家賃ゼロ</b><span>英会話教室を平日の日中に使う</span></div><div class="r f3" style="--i:8.4;"><b>在籍校と連携</b><span>出席扱いの報告書を毎月提出</span></div><div class="r f3" style="--i:8.8;"><b>定員10名</b><span>2027年9月に満員を目指す</span></div></div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">13</p></section>
+<section class="slide std" data-notes="事業者が潤わなければ学校は続かない、という考えから、運営者の負担を小さくしています。" aria-label="スライド 14">
+<p class="chap">何をする会社か</p><p class="kicker r" style="--i:0">事業02　ちいさな学校ネット（ちいがく）</p>
+  <h2 class="r " style="--i:0;">加盟金0円・月5,000円で、<br>小さな学校の開校と運営を支えます</h2>
+  <div class="split">
+    <div class="side">
+      <div class="r line-item" style="--i:2;"><span class="ic " style="width:88px;height:88px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1m0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5z"></path><path d="M17.5 10.5c.88 0 1.73.09 2.5.26V9.24c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99M13 12.49v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26V11.9c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.3-4.5.83M17.5 14.33c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26v-1.52c-.79-.16-1.64-.24-2.5-.24"></path></svg></span><div><p class="li-t">学ぶ</p><p class="li-d">認定講習で、不登校の実情や学校との連携を学ぶ</p></div></div><div class="r line-item" style="--i:3;"><span class="ic " style="width:88px;height:88px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89m-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07m-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17M5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19z"></path></svg></span><div><p class="li-t">つくる</p><p class="li-d">開業支援（任意・5〜30万円）で、集客用ページまで一緒につくる</p></div></div><div class="r line-item" style="--i:4;"><span class="ic " style="width:88px;height:88px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.52 2.61-.91 4.24-.91M4 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58A2.01 2.01 0 0 0 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29M20 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m4 3.43c0-.81-.48-1.53-1.22-1.85A6.95 6.95 0 0 0 20 14c-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24zM12 6c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3"></path></svg></span><div><p class="li-t">つながる</p><p class="li-d">月1回の交流会や合同イベントで、全国の提携校とつながる</p></div></div>
+    </div>
+    <div class="side">
+      <div class="r panel" style="--i:3;"><p class="panel-t">はじめにかかる費用（加盟金）</p>
+        <div class="hb"><span class="hb-l">一般的なFC</span><div class="hb-track"><div class="hb-bar gray" style="--i:4;width:100%"></div></div><b>100〜300万円</b></div>
+        <div class="hb"><span class="hb-l">ちいがく</span><div class="hb-track"><div class="hb-bar" style="--i:5;width:0.6%"></div></div><b class="g">0円</b></div>
+        <p class="cap">一般的なFCの加盟金は、公開情報にもとづく目安</p></div>
+      <div class="r panel" style="--i:6;"><p class="panel-t">提携校の目標</p>
+        <div class="steps3"><div class="pop" style="--i:7"><span>現在</span><b>1校</b><em>第1号 michi</em></div><i class="r" style="--i:8"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg></i><div class="pop" style="--i:7.5"><span>2027年9月</span><b>10校</b></div><i class="r" style="--i:8"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg></i><div class="pop" style="--i:8"><span>2028年</span><b>30校</b></div></div></div>
+    </div>
+  </div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">14</p></section>
+<section class="slide std" data-notes="ドイツのデュアルシステムを参考に、働く経験と海外経験を柱にした学校です。" aria-label="スライド 15">
+<p class="chap">何をする会社か</p><p class="kicker r" style="--i:0">事業03　通信制サポート校</p>
+  <h2 class="r " style="--i:0;">3年間で5社のインターンと海外経験。<br>2028年4月に開校します</h2>
+  <div class="split wide-l tight-side">
+    <div class="track">
+      <span></span><b class="r yr" style="--i:1;">1年次</b><b class="r yr" style="--i:1.3;">2年次</b><b class="r yr" style="--i:1.6;">3年次</b>
+      <span class="r rl" style="--i:2;"><span class="ic " style="width:60px;height:60px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2m-6 0h-4V4h4z"></path></svg></span>インターン</span><span class="r seg" style="--i:2.5;grid-column:span 2">体験型（無給・単位になる）</span><span class="r seg strong" style="--i:3;">雇用型（給与あり）</span>
+      <span class="r rl" style="--i:3.5;"><span class="ic " style="width:60px;height:60px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M2.5 19h19v2h-19zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49s7.12-1.9 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85"></path></svg></span>海外</span><span class="r seg" style="--i:4;">セブ島 1週間</span><span class="r seg" style="--i:4.3;">セブ島 1ヶ月</span><span class="r seg" style="--i:4.6;">インターン 1〜3ヶ月</span>
+      <span class="r rl" style="--i:5;"><span class="ic " style="width:60px;height:60px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7"></path></svg></span>学び</span><span class="r seg" style="--i:5.5;grid-column:span 3">チーム開発・AI、起業のカリキュラム</span>
+    </div>
+    <div class="side">
+      <div class="r fact" style="--i:6;"><span>本校・拠点</span><b>広域通信制高校と提携<br>拠点は三鷹駅・武蔵境駅の周辺</b></div><div class="r fact" style="--i:6.5;"><span>学費</span><b>入学金15万円<br>授業料 年50万円程度</b></div><div class="r fact" style="--i:7;"><span>生徒数・協力企業</span><b>1期生10名（2期生から12名）<br>協力企業は開校までに10社</b></div>
+    </div>
+  </div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">15</p></section>
+<section class="slide std" data-notes="航空券などの手配は行わず、相談と申し込みのサポートに絞ります。" aria-label="スライド 16">
+<p class="chap">何をする会社か</p><p class="kicker r" style="--i:0">事業04　留学エージェント</p>
+  <h2 class="r " style="--i:0;">元教員が不安に寄り添い、<br>子どもを海外へ送り出します</h2>
+  <div class="split eq-w">
+    <div class="stairs">
+      <div class="r stp s1" style="--i:2;"><span class="ic " style="width:80px;height:80px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M2.5 19h19v2h-19zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49s7.12-1.9 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85"></path></svg></span><p class="stp-n">STEP 1</p><p class="stp-t">セブ島</p><p class="stp-d">英語を「話す」入口。<br>初めての海外や親子留学に</p></div>
+      <div class="r stp s2" style="--i:3.5;"><span class="ic " style="width:80px;height:80px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39"></path></svg></span><p class="stp-n">STEP 2</p><p class="stp-t">シンガポール</p><p class="stp-d">英語で学び、考える。<br>探究に関心のある子どもに</p></div>
+    </div>
+    <div class="side">
+      <div class="r panel" style="--i:4;"><p class="panel-t">シンガポール留学の販売実績（2026年10月〜）</p>
+        <div class="funnel"><div class="fn a pop" style="--i:5"><b><span class="cnt" data-to="100" data-dec="0">100</span>名</b><span>1ヶ月のLINE登録</span></div><div class="fn b pop" style="--i:6"><b><span class="cnt" data-to="2" data-dec="0">2</span>件</b><span>成約</span></div></div>
+        <p class="cap">登録1件あたりの広告費は1,500円</p></div>
+      <div class="r panel tint" style="--i:7;"><p class="panel-t">収益は提携先から。保護者の手数料は0円です</p><p class="li-d">紹介料（シンガポール1人$300・セブ島20%）と、提携先からの運営費（月$1,500）。目標は年10名の送り出し</p></div>
+    </div>
+  </div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">16</p></section>
+<section class="slide std" data-notes="" aria-label="スライド 17">
+<p class="chap">何をする会社か</p><h2 class="r " style="--i:0;">国内の居場所と海外を、一つの会社でつなぐ点が違いです</h2>
+  <table class="cmp">
+    <thead><tr class="r " style="--i:1;"><th>先行する学校</th><th>特徴</th><th class="us">BeanCode の違い</th></tr></thead>
+    <tbody><tr class="r " style="--i:2;"><th>代々木高校<br><small>東京キャリアデザインコース</small></th><td>週2日、給与が出る就労</td><td class="us">3年で5社。業種の幅とIT・AI・海外</td></tr><tr class="r " style="--i:2.6;"><th>テックキャンプ高等学院</th><td>プログラミング・AI。1ヶ月のオンラインインターン</td><td class="us">3年間を通したインターンと対面の拠点</td></tr><tr class="r " style="--i:3.2;"><th>N高グループ</th><td>大規模で選択肢が多い。雇用型ではない</td><td class="us">大規模校に合わない生徒の受け皿</td></tr><tr class="r " style="--i:3.8;"><th>マイスター高等学院（兵庫）など</th><td>企業と雇用契約を結び週3〜4日働く</td><td class="us">東京・多摩には同様の学校がない</td></tr></tbody>
+  </table>
+  <div class="r bar-note" style="--i:5;"><span class="ic " style="width:64px;height:64px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"></path></svg></span><p>セブ島での職業訓練をカリキュラムの核にするサポート校は、当社の調査では見つかりませんでした。</p></div>
+  <p class="src">出典：当社の調査（2026年）。競合をすべて網羅したものではありません</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">17</p></section>
+<section class="slide divider" data-notes="" aria-label="スライド 18">
+
+  <p class="dv-no pop" style="--i:0">03</p><div><h2 class="r " style="--i:1;">資金と返済の計画</h2>
+  <ul class="dv-list"><li class="r " style="--i:2;">売上と利益の見通し</li><li class="r " style="--i:3;">必要な資金と調達</li><li class="r " style="--i:4;">返済計画</li><li class="r " style="--i:5;">リスクへの備え</li></ul></div>
+</section>
+<section class="slide std" data-notes="売上が複数に分かれているので、一つが計画を下回っても、ほかで支え合えます。" aria-label="スライド 19">
+<p class="chap">資金と返済の計画</p><h2 class="r " style="--i:0;">売上は2029年度に約3,255万円。<br>税引後の利益は毎年黒字の見込みです</h2>
+  <div class="split wide-l">
+    <figure class="r fig" style="--i:1;"><figcaption>事業別の売上（万円・税込・試算）</figcaption><svg class="chart" viewBox="0 0 1100 640" role="img"><line x1="100" y1="570" x2="1090" y2="570" stroke="#E3E3E3" stroke-width="2"/><text x="84" y="579" text-anchor="end" class="sv-axis">0</text><line x1="100" y1="442.5" x2="1090" y2="442.5" stroke="#E3E3E3" stroke-width="2"/><text x="84" y="451.5" text-anchor="end" class="sv-axis">1,000</text><line x1="100" y1="315" x2="1090" y2="315" stroke="#E3E3E3" stroke-width="2"/><text x="84" y="324" text-anchor="end" class="sv-axis">2,000</text><line x1="100" y1="187.5" x2="1090" y2="187.5" stroke="#E3E3E3" stroke-width="2"/><text x="84" y="196.5" text-anchor="end" class="sv-axis">3,000</text><line x1="100" y1="60" x2="1090" y2="60" stroke="#E3E3E3" stroke-width="2"/><text x="84" y="69" text-anchor="end" class="sv-axis">4,000</text><rect class="bar" style="--i:2" x="151.97500000000002" y="485.085" width="143.54999999999998" height="84.915" fill="#3E5A00" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:6" x="223.75" y="537.5425" text-anchor="middle" fill="#fff">666</text><rect class="bar" style="--i:2.4" x="151.97500000000002" y="458.6925" width="143.54999999999998" height="26.3925" fill="#78C802" stroke="#fff" stroke-width="3"/><rect class="bar" style="--i:2.8" x="151.97500000000002" y="439.5675" width="143.54999999999998" height="19.125" fill="#C9EA9A" stroke="#fff" stroke-width="3"/><rect class="bar" style="--i:3.2" x="151.97500000000002" y="402.21" width="143.54999999999998" height="37.357499999999995" fill="#FFEB3B" stroke="#fff" stroke-width="3"/><rect class="bar" style="--i:3.6" x="151.97500000000002" y="341.64750000000004" width="143.54999999999998" height="60.5625" fill="#BDBDBD" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:6" x="223.75" y="381.92875000000004" text-anchor="middle" fill="#1A1A1A">475</text><text class="r sv-tot" style="--i:6" x="223.75" y="323.64750000000004" text-anchor="middle">1,791</text><text class="sv-cat" x="223.75" y="616" text-anchor="middle">2027年度</text><rect class="bar" style="--i:4" x="399.475" y="478.2" width="143.54999999999998" height="91.8" fill="#3E5A00" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:8" x="471.25" y="534.1" text-anchor="middle" fill="#fff">720</text><rect class="bar" style="--i:4.4" x="399.475" y="428.22" width="143.54999999999998" height="49.980000000000004" fill="#78C802" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:8" x="471.25" y="463.21000000000004" text-anchor="middle" fill="#1A1A1A">392</text><rect class="bar" style="--i:4.8" x="399.475" y="341.52" width="143.54999999999998" height="86.7" fill="#C9EA9A" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:8" x="471.25" y="394.87" text-anchor="middle" fill="#1A1A1A">680</text><rect class="bar" style="--i:5.2" x="399.475" y="301.35749999999996" width="143.54999999999998" height="40.1625" fill="#FFEB3B" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:8" x="471.25" y="331.43874999999997" text-anchor="middle" fill="#1A1A1A">315</text><rect class="bar" style="--i:5.6" x="399.475" y="240.79500000000002" width="143.54999999999998" height="60.5625" fill="#BDBDBD" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:8" x="471.25" y="281.07625" text-anchor="middle" fill="#1A1A1A">475</text><text class="r sv-tot" style="--i:8" x="471.25" y="222.79500000000002" text-anchor="middle">2,582</text><text class="sv-cat" x="471.25" y="616" text-anchor="middle">2028年度</text><rect class="bar" style="--i:6" x="646.975" y="478.2" width="143.54999999999998" height="91.8" fill="#3E5A00" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:10" x="718.75" y="534.1" text-anchor="middle" fill="#fff">720</text><rect class="bar" style="--i:6.4" x="646.975" y="418.9125" width="143.54999999999998" height="59.2875" fill="#78C802" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:10" x="718.75" y="458.55625000000003" text-anchor="middle" fill="#1A1A1A">465</text><rect class="bar" style="--i:6.8" x="646.975" y="255.71250000000003" width="143.54999999999998" height="163.20000000000002" fill="#C9EA9A" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:10" x="718.75" y="347.31250000000006" text-anchor="middle" fill="#1A1A1A">1,280</text><rect class="bar" style="--i:7.2" x="646.975" y="215.55" width="143.54999999999998" height="40.1625" fill="#FFEB3B" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:10" x="718.75" y="245.63125000000002" text-anchor="middle" fill="#1A1A1A">315</text><rect class="bar" style="--i:7.6" x="646.975" y="154.9875" width="143.54999999999998" height="60.5625" fill="#BDBDBD" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:10" x="718.75" y="195.26875" text-anchor="middle" fill="#1A1A1A">475</text><text class="r sv-tot" style="--i:10" x="718.75" y="136.9875" text-anchor="middle">3,255</text><text class="sv-cat" x="718.75" y="616" text-anchor="middle">2029年度</text><rect class="bar" style="--i:8" x="894.475" y="478.2" width="143.54999999999998" height="91.8" fill="#3E5A00" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:12" x="966.25" y="534.1" text-anchor="middle" fill="#fff">720</text><rect class="bar" style="--i:8.4" x="894.475" y="410.88" width="143.54999999999998" height="67.32000000000001" fill="#78C802" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:12" x="966.25" y="454.54" text-anchor="middle" fill="#1A1A1A">528</text><rect class="bar" style="--i:8.8" x="894.475" y="171.18" width="143.54999999999998" height="239.7" fill="#C9EA9A" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:12" x="966.25" y="301.03" text-anchor="middle" fill="#1A1A1A">1,880</text><rect class="bar" style="--i:9.2" x="894.475" y="131.01749999999998" width="143.54999999999998" height="40.1625" fill="#FFEB3B" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:12" x="966.25" y="161.09875" text-anchor="middle" fill="#1A1A1A">315</text><rect class="bar" style="--i:9.6" x="894.475" y="70.45499999999998" width="143.54999999999998" height="60.5625" fill="#BDBDBD" stroke="#fff" stroke-width="3"/><text class="r sv-in" style="--i:12" x="966.25" y="110.73624999999998" text-anchor="middle" fill="#1A1A1A">475</text><text class="r sv-tot" style="--i:12" x="966.25" y="52.454999999999984" text-anchor="middle">3,918</text><text class="sv-cat" x="966.25" y="616" text-anchor="middle">2030年度</text><line x1="100" y1="570" x2="1090" y2="570" stroke="#949494" stroke-width="3"/></svg>
+      <div class="r legend" style="--i:10;"><span><i style="background:#3E5A00"></i>フリースクール</span><span><i style="background:#78C802"></i>ちいがく</span><span><i style="background:#C9EA9A"></i>サポート校</span><span><i style="background:#FFEB3B"></i>留学</span><span><i style="background:#BDBDBD"></i>受託</span></div></figure>
+    <div class="side center">
+      <div class="r panel" style="--i:8;"><p class="panel-t">税引後の利益（万円）</p>
+        <div class="minibars"><div><b>245</b><span class="mb" style="--i:9;height:61.45484949832776px"></span><em>2027</em></div><div><b>312</b><span class="mb" style="--i:9.3;height:78.26086956521739px"></span><em>2028</em></div><div><b>433</b><span class="mb" style="--i:9.6;height:108.61204013377926px"></span><em>2029</em></div><div><b>598</b><span class="mb" style="--i:9.9;height:150px"></span><em>2030</em></div></div></div>
+      <div class="r note" style="--i:10;"><span class="ic " style="width:64px;height:64px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M21 8c-1.45 0-2.26 1.44-1.93 2.51l-3.55 3.56c-.3-.09-.74-.09-1.04 0l-2.55-2.55C12.27 10.45 11.46 9 10 9c-1.45 0-2.27 1.44-1.93 2.52l-4.56 4.55C2.44 15.74 1 16.55 1 18c0 1.1.9 2 2 2 1.45 0 2.26-1.44 1.93-2.51l4.55-4.56c.3.09.74.09 1.04 0l2.55 2.55C12.73 16.55 13.54 18 15 18c1.45 0 2.27-1.44 1.93-2.52l3.56-3.55c1.07.33 2.51-.48 2.51-1.93 0-1.1-.9-2-2-2"></path><path d="m15 9 .94-2.07L18 6l-2.06-.93L15 3l-.92 2.07L12 6l2.08.93zM3.5 11 4 9l2-.5L4 8l-.5-2L3 8l-2 .5L3 9z"></path></svg></span><p>サポート校の在籍が学年ごとに積み上がります。<b>サポート校は生徒10名が損益の分かれ目</b>です。</p></div>
+    </div>
+  </div>
+  <p class="src">※ 試算。留学には提携先からの運営費（年約270万円）を含みます。東京都の運営者向け補助は、金額が確定していないため含めていません</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">19</p></section>
+<section class="slide std" data-notes="主な使い道は、2027年9月から2028年3月の通信制サポート校の拠点づくりと開校準備です。" aria-label="スライド 20">
+<p class="chap">資金と返済の計画</p><h2 class="r " style="--i:0;">必要資金約450万円のうち、<br>300万円の融資をご相談します</h2>
+  <div class="money">
+    <p class="r m-l" style="--i:1;">使い道</p><div class="hrow"><div class="hs g" style="--i:2;flex:200"><span>設備資金</span><b>200万円</b></div><div class="hs l" style="--i:2.5;flex:250"><span>運転資金</span><b>250万円</b></div></div>
+    <p class="r m-l" style="--i:3;">調達</p><div class="hrow"><div class="hs s" style="--i:4;flex:100"><span>自己資金</span><b>100万円</b></div><div class="hs y focus" style="--i:4.5;flex:300"><span>日本政策金融公庫（ご相談）</span><b>300万円</b></div><div class="hs s" style="--i:5;flex:50"><span>家族</span><b>50万円</b></div></div>
+  </div>
+  <div class="two-col">
+    <div class="r col" style="--i:6;"><p class="col-t">設備資金 200万円</p><p>サポート校の拠点（三鷹駅・武蔵境駅の周辺）の取得・内装 120万円、生徒用パソコン 40万円、家具 25万円、防犯カメラ 15万円</p></div>
+    <div class="r col" style="--i:6.5;"><p class="col-t">運転資金 250万円</p><p>サポート校の開校準備 約150万円、ちいがく・留学の広告 約72万円、設立費用 約22万円、残りは予備</p></div>
+  </div>
+  <p class="src">※ 試算。自己資金は報酬とフリースクールの余剰から積み上げ中。家族からの融資は必要になった時点で借りる予定で、基本の試算では使わない見込み</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">20</p></section>
+<section class="slide std" data-notes="300万円を7年で返済する計画です。据置6ヶ月を入れるかは面談でご相談させてください。" aria-label="スライド 21">
+<p class="chap">資金と返済の計画</p><h2 class="r " style="--i:0;">返済に使えるお金は、<br>元金返済の約7〜14倍を見込みます</h2>
+  <div class="split wide-l">
+    <figure class="r fig" style="--i:1;"><figcaption>返済に使えるお金と元金返済（万円・試算）</figcaption>
+      <svg class="chart" viewBox="0 0 1000 600" role="img"><line x1="10" y1="530" x2="990" y2="530" stroke="#949494" stroke-width="3"/><rect class="bar" style="--i:2" x="51.650000000000006" y="366.80555555555554" width="73.5" height="163.19444444444443" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:4" x="88.4" y="352.80555555555554" text-anchor="middle">250</text><rect class="bar" style="--i:2.5" x="135.15" y="514.9861111111111" width="73.5" height="15.013888888888888" rx="6" fill="#3E5A00"/><text class="r sv-val" style="--i:4" x="171.9" y="500.9861111111111" text-anchor="middle">23</text><text class="sv-cat" x="130.15" y="576" text-anchor="middle">2027年度</text><rect class="bar" style="--i:3" x="296.65" y="306.75" width="73.5" height="223.25" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:5" x="333.4" y="292.75" text-anchor="middle">342</text><rect class="bar" style="--i:3.5" x="380.15" y="499.97222222222223" width="73.5" height="30.027777777777775" rx="6" fill="#3E5A00"/><text class="r sv-val" style="--i:5" x="416.9" y="485.97222222222223" text-anchor="middle">46</text><text class="sv-cat" x="375.15" y="576" text-anchor="middle">2028年度</text><rect class="bar" style="--i:4" x="541.65" y="227.76388888888886" width="73.5" height="302.23611111111114" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:6" x="578.4" y="213.76388888888886" text-anchor="middle">463</text><rect class="bar" style="--i:4.5" x="625.15" y="499.97222222222223" width="73.5" height="30.027777777777775" rx="6" fill="#3E5A00"/><text class="r sv-val" style="--i:6" x="661.9" y="485.97222222222223" text-anchor="middle">46</text><text class="sv-cat" x="620.15" y="576" text-anchor="middle">2029年度</text><rect class="bar" style="--i:5" x="786.65" y="120.05555555555554" width="73.5" height="409.94444444444446" rx="6" fill="#78C802"/><text class="r sv-val" style="--i:7" x="823.4" y="106.05555555555554" text-anchor="middle">628</text><rect class="bar" style="--i:5.5" x="870.15" y="499.97222222222223" width="73.5" height="30.027777777777775" rx="6" fill="#3E5A00"/><text class="r sv-val" style="--i:7" x="906.9" y="485.97222222222223" text-anchor="middle">46</text><text class="sv-cat" x="865.15" y="576" text-anchor="middle">2030年度</text></svg>
+      <div class="r legend" style="--i:7;"><span><i style="background:#78C802"></i>返済に使えるお金（税引後利益＋減価償却）</span><span><i style="background:#3E5A00"></i>公庫の元金返済</span></div></figure>
+    <div class="side center">
+      <div class="r fact" style="--i:6;"><span>返済の条件</span><b>7年・元金均等<br>元金は月約3.9万円</b></div>
+      <div class="r fact" style="--i:7;"><span>据置期間</span><b>6ヶ月を相談</b></div>
+      <div class="r note" style="--i:8;"><span class="ic " style="width:64px;height:64px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48z"></path></svg></span><p>留学の運営費がなくても、2027年度の返済原資は<b>約57万円</b>で、元金返済の23万円を上回ります。</p></div>
+    </div>
+  </div>
+  <p class="src">※ 試算。金利は2.5%と仮定。金利・据置期間は審査・面談で決まります</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">21</p></section>
+<section class="slide std" data-notes="生徒・提携校・留学が計画を大きく下回り、運営費が2027年度で終わる場合を試算しています。運営費が最初からまったくない場合は、サポート校の開校を1年遅らせる判断が必要になります。" aria-label="スライド 22">
+<p class="chap">資金と返済の計画</p><h2 class="r " style="--i:0;">見直す時期と基準を、あらかじめ決めています</h2>
+  <div class="risk">
+    <div class="rk-h " ><span>いつ</span><span>確かめること</span><span>届かないときの手</span></div>
+    <div class="r rk" style="--i:1;"><b>毎年3月</b><p>留学の運営費（年約270万円）が翌年度も続くか</p><p class="rk-a"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg>拠点の契約・採用の時期を見直す</p></div><div class="r rk" style="--i:1.6;"><b>2026年12月</b><p>提携する通信制高校が決まったか</p><p class="rk-a"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg>生徒募集の開始を延ばすか判断する</p></div><div class="r rk" style="--i:2.2;"><b>2027年6月</b><p>協力企業が3社集まったか</p><p class="rk-a"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg>インターンの打ち出し方を見直す</p></div><div class="r rk" style="--i:2.8;"><b>2027年12月</b><p>1期生の入学確定が5名以上か</p><p class="rk-a"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg>5名未満は非常勤で開始、3名未満は開校を1年延期</p></div>
+  </div>
+  <div class="r goal light" style="--i:4;"><span class="ic " style="width:72px;height:72px"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"></path></svg></span><p><span>悪い条件が重なった場合の試算</span>拠点の契約を3ヶ月遅らせれば、資金の不足は約23万円。家族からの融資50万円で乗り越えられる見込みです。</p></div>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">22</p></section>
+<section class="slide std" data-notes="2026年12月に提携する通信制高校を決め、2027年3月に法人を設立して融資を実行していただく計画です。" aria-label="スライド 23">
+<p class="chap">これから</p><h2 class="r " style="--i:0;">2027年3月に設立し、<br>2028年4月にサポート校を開校します</h2>
+  <div class="ms">
+    <svg class="ms-svg" viewBox="0 0 1680 40" preserveAspectRatio="none" aria-hidden="true"><line class="draw" pathLength="1" style="--i:1" x1="120" y1="20" x2="1560" y2="20" stroke="#949494" stroke-width="4"/></svg>
+    <div class="ms-i up " style="left:120px"><div class="r ms-c" style="--i:2;"><p class="ms-d">2026年12月</p><p class="ms-t">提携高校を決定</p></div><span class="tl-dot pop" style="--i:1.5"></span></div><div class="ms-i dn " style="left:360px"><div class="r ms-c" style="--i:2.5;"><p class="ms-d">2027年1月</p><p class="ms-t">公庫へ事前相談</p></div><span class="tl-dot pop" style="--i:2"></span></div><div class="ms-i up key" style="left:600px"><div class="r ms-c" style="--i:3;"><p class="ms-d">2027年3月</p><p class="ms-t">BeanCode 設立<br>融資の実行</p></div><span class="tl-dot pop" style="--i:2.5"></span></div><div class="ms-i dn " style="left:840px"><div class="r ms-c" style="--i:3.5;"><p class="ms-d">2027年4月</p><p class="ms-t">受託を法人で開始</p></div><span class="tl-dot pop" style="--i:3"></span></div><div class="ms-i up " style="left:1080px"><div class="r ms-c" style="--i:4;"><p class="ms-d">2027年6月</p><p class="ms-t">サポート校の<br>募集開始</p></div><span class="tl-dot pop" style="--i:3.5"></span></div><div class="ms-i dn " style="left:1320px"><div class="r ms-c" style="--i:4.5;"><p class="ms-d">2027年9月</p><p class="ms-t">フリースクール<br>定員10名</p></div><span class="tl-dot pop" style="--i:4"></span></div><div class="ms-i up key" style="left:1560px"><div class="r ms-c" style="--i:5;"><p class="ms-d">2028年4月</p><p class="ms-t">サポート校<br>開校</p></div><span class="tl-dot pop" style="--i:4.5"></span></div>
+  </div>
+  <p class="r foot-note" style="--i:6;">据置期間が終わる2027年10月から、元金の返済が始まります（据置6ヶ月の場合）。</p>
+<p class="foot">株式会社BeanCode　事業計画のご説明</p><p class="pno">23</p></section>
+<section class="slide closing" data-notes="そのための最初の一歩として、今回の融資をご検討いただけますと幸いです。" aria-label="スライド 24">
+<p class="r cl-tag" style="--i:0;">将来の展望</p><h2 class="r " style="--i:1;">50歳までに、<br>みんなが笑顔でい続けられる学校をつくります</h2>
+  <div class="future"><div class="r fc " style="--i:2;"><span>STEP 1</span><b>40歳まで</b><p>ちいがく30〜50校。毎年、子どもを海外へ送り出す</p></div><div class="r fc " style="--i:2.7;"><span>STEP 2</span><b>45歳</b><p>学校が2〜3つある状態に。学校法人の基盤をつくる</p></div><div class="r fc g" style="--i:3.4;"><span>STEP 3</span><b>50歳</b><p>学校法人を設立し、みんなが笑顔でい続けられる学校を実現する</p></div></div>
+  <p class="r cl-copy" style="--i:5;">学校に行けなくても、世界に行ける。<br><span>ご検討のほど、よろしくお願いいたします。</span></p>
+</section>
+</div>
+<div id="nav"><button id="prev" aria-label="前へ">‹</button><span id="count"></span><button id="next" aria-label="次へ">›</button><button id="fs" aria-label="全画面">⛶</button></div>
+<div id="notes"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=-1;
+const deck=document.getElementById('deck');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='translate(-50%,-50%) scale('+s+')'}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(sl){sl.querySelectorAll('.hero-v .cnt,.pt-v .cnt').forEach(el=>{const to=+el.dataset.to,dec=+el.dataset.dec;const fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  if(reduce){el.textContent=fmt(to);return}const t0=performance.now()+150,d=900;el.textContent=fmt(0);
+  (function tick(t){const p=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(tick)})(t0)})}
+function show(n){n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;cur=n;
+  slides.forEach((el,i)=>el.classList.toggle('active',i===cur));countUp(slides[cur]);
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('notes').textContent=slides[cur].dataset.notes||'（メモなし）';history.replaceState(null,'','#'+(cur+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();show(cur-1)}
+  else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(k==='n'||k==='N')document.body.classList.toggle('show-notes')});
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(cur-1)};document.getElementById('next').onclick=e=>{e.stopPropagation();show(cur+1)};
+document.getElementById('fs').onclick=e=>{e.stopPropagation();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.addEventListener('click',e=>{if(e.target.closest('#nav,#notes'))return;show(e.clientX>innerWidth/2?cur+1:cur-1)});
+let sx=null;addEventListener('touchstart',e=>sx=e.touches[0].clientX);addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(dx<0?cur+1:cur-1);sx=null});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
